@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="DAINET LUX STORE — moda y estilo para todos los días.">
+<title>DAINET LUX STORE | Moda & Estilo</title>
+<style>
+:root{--ink:#171717;--muted:#777;--cream:#f7f5f0;--line:#e8e5df;--gold:#b99a62;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fff}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.announcement{background:#171717;color:#fff;text-align:center;padding:10px 14px;font-size:11px;letter-spacing:2px}
+header{position:sticky;top:0;z-index:10;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1240px;margin:auto;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-size:20px;font-weight:800;letter-spacing:2.6px}.brand span{color:var(--gold)}
+.links{display:flex;gap:26px;font-size:12px;letter-spacing:1px;text-transform:uppercase}.actions{display:flex;align-items:center;gap:16px}
+.cart-btn{border:1px solid var(--ink);background:transparent;padding:10px 14px;font-size:12px;letter-spacing:1px}
+.hero{background:linear-gradient(115deg,#e9e4da 0%,#f8f6f1 53%,#d9d0c2 100%);min-height:490px;display:flex;align-items:center}
+.hero-inner{max-width:1240px;width:100%;margin:auto;padding:70px 7%;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px}
+.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#71634e}
+h1{font-size:clamp(42px,6vw,76px);line-height:.98;letter-spacing:-3px;margin:18px 0 20px;max-width:650px}
+.hero p{color:#625e57;line-height:1.7;max-width:430px;font-size:15px}
+.primary{display:inline-block;background:#171717;color:#fff;border:0;padding:15px 23px;margin-top:17px;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.hero-art{height:330px;position:relative;display:flex;align-items:center;justify-content:center}
+.art-card{width:72%;height:90%;background:linear-gradient(145deg,#c9bda9,#eee9df 55%,#a99a83);display:flex;align-items:center;justify-content:center;box-shadow:20px 25px 50px #55452a25;transform:rotate(3deg)}
+.art-card span{font-size:100px;filter:grayscale(1);opacity:.75}
+.art-caption{position:absolute;bottom:8px;right:0;background:#fff;padding:16px 20px;font-size:10px;letter-spacing:2px}
+.section{max-width:1240px;margin:auto;padding:70px 5%}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}
+.kicker{font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+h2{font-size:30px;letter-spacing:-1px;margin:9px 0 0}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:65px}
+.category{min-height:135px;background:var(--cream);display:flex;flex-direction:column;justify-content:end;padding:20px;transition:.2s}
+.category:hover{background:#eee9df;transform:translateY(-3px)}
+.category b{font-size:14px;letter-spacing:1px}.category small{color:var(--muted);margin-top:6px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter{background:#fff;border:1px solid var(--line);padding:9px 14px;font-size:11px}
+.filter.active{background:#171717;color:white;border-color:#171717}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.product{min-width:0}.photo{height:260px;background:linear-gradient(145deg,#eeeae2,#d9d1c5);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.photo .symbol{font-size:74px;opacity:.65;filter:grayscale(1)}
+.tag{position:absolute;top:12px;left:12px;background:white;padding:7px 9px;font-size:9px;letter-spacing:1px}
+.product-info{padding:13px 1px}.product-name{font-size:13px;font-weight:600}.product-meta{font-size:11px;color:var(--muted);margin:7px 0}
+.product-bottom{display:flex;justify-content:space-between;align-items:center}.price{font-size:13px;font-weight:700}
+.add{border:1px solid #171717;background:transparent;padding:8px 10px;font-size:10px;letter-spacing:1px}.add:hover{background:#171717;color:#fff}
+.promo{background:#171717;color:#fff;padding:55px 7%;display:flex;justify-content:space-between;align-items:center;gap:25px}
+.promo h2{font-size:clamp(25px,4vw,42px);max-width:560px}.promo p{color:#c8c4bc;font-size:13px;line-height:1.6}
+.promo .primary{background:#fff;color:#171717}
+footer{background:#f7f5f0;padding:38px 5%;display:flex;justify-content:space-between;gap:25px;align-items:center;font-size:11px;color:#69645c}
+.drawer-bg{position:fixed;inset:0;background:#0007;z-index:20;display:none}.drawer-bg.open{display:block}
+.drawer{position:absolute;right:0;top:0;height:100%;width:min(430px,100%);background:#fff;padding:25px;overflow:auto}
+.drawer-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:17px}
+.close{border:0;background:none;font-size:25px}.cart-line{display:flex;justify-content:space-between;gap:12px;padding:17px 0;border-bottom:1px solid var(--line);font-size:13px}
+.qty{display:flex;gap:9px;align-items:center;margin-top:8px}.qty button{border:1px solid var(--line);background:white;width:25px;height:25px}
+.total{display:flex;justify-content:space-between;padding:20px 0;font-weight:bold}
+.checkout{width:100%;background:#171717;color:white;border:0;padding:15px;letter-spacing:1px;font-size:11px}
+.empty{color:var(--muted);font-size:13px;padding:30px 0}
+.notice{font-size:11px;color:var(--muted);line-height:1.6;margin-top:12px}
+@media(max-width:800px){.links{display:none}.hero-inner{grid-template-columns:1fr;padding:55px 7%}.hero-art{height:210px}.art-card{width:65%}.art-card span{font-size:70px}.categories{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr);gap:13px}.photo{height:210px}.section{padding:52px 5%}.promo{display:block}.promo .primary{margin-top:5px}}
+@media(max-width:420px){.brand{font-size:16px}.cart-btn{padding:9px}.photo{height:175px}.product-name{font-size:12px}.add{padding:7px}.hero{min-height:0}}
+</style>
+</head>
+<body>
+<div class="announcement">ENVÍOS Y NOVEDADES · DAINET LUX STORE</div>
+<header><nav class="nav">
+<a class="brand" href="#">DAINET <span>LUX</span> STORE</a>
+<div class="links"><a href="#inicio">Inicio</a><a href="#categorias">Categorías</a><a href="#productos">Productos</a><a href="#ofertas">Ofertas</a></div>
+<div class="actions"><button class="cart-btn" onclick="openCart()">BOLSA (<span id="cart-count">0</span>)</button></div>
+</nav></header>
+<main>
+<section class="hero" id="inicio"><div class="hero-inner">
+<div><div class="eyebrow">ESTILO · CALIDAD · ACTITUD</div><h1>Tu estilo.<br>Tu esencia.</h1><p>Descubre piezas seleccionadas para elevar tu look. Encuentra tus próximos favoritos en DAINET LUX STORE.</p><a class="primary" href="#productos">Explorar colección</a></div>
+<div class="hero-art"><div class="art-card"><span>✦</span></div><div class="art-caption">NUEVA COLECCIÓN</div></div>
+</div></section>
+<section class="section" id="categorias">
+<div class="section-head"><div><div class="kicker">ENCUENTRA TU LOOK</div><h2>Compra por categoría</h2></div></div>
+<div class="categories">
+<a class="category" href="#productos" onclick="setFilter('Camisas')"><b>CAMISAS</b><small>Ver colección ↗</small></a>
+<a class="category" href="#productos" onclick="setFilter('Pantalones')"><b>PANTALONES</b><small>Ver colección ↗</small></a>
+<a class="category" href="#productos" onclick="setFilter('Sets completos')"><b>SETS COMPLETOS</b><small>Ver colección ↗</small></a>
+<a class="category" href="#productos" onclick="setFilter('Zapatos')"><b>ZAPATOS</b><small>Ver colección ↗</small></a>
+</div>
+</section>
+<section class="section" id="productos">
+<div class="section-head"><div><div class="kicker">SELECCIÓN DAINET</div><h2>Productos destacados</h2></div><div class="filters" id="filters"></div></div>
+<div class="grid" id="product-grid"></div>
+<p class="notice">Los artículos que aparecen son ejemplos de diseño. Reemplaza sus nombres, fotos, tallas y precios por los de tus productos reales antes de publicar la tienda.</p>
+</section>
+<section class="promo" id="ofertas"><div><div class="kicker">OFERTAS ESPECIALES</div><h2>Un buen estilo no tiene que costar más.</h2><p>Descubre las promociones disponibles y encuentra tu próximo favorito.</p></div><a class="primary" href="#productos">Ver productos</a></section>
+</main>
+<footer><div><b>DAINET LUX STORE</b><p>Moda y estilo para todos los días.</p></div><div>© <span id="year"></span> DAINET LUX STORE · Todos los derechos reservados</div></footer>
+<div class="drawer-bg" id="drawer-bg" onclick="if(event.target===this)closeCart()"><aside class="drawer">
+<div class="drawer-top"><b>Tu bolsa</b><button class="close" onclick="closeCart()">×</button></div>
+<div id="cart-items"></div><div class="total"><span>Total</span><span id="cart-total">$0.00</span></div>
+<button class="checkout" onclick="checkout()">PREPARAR PEDIDO</button>
+<p class="notice">La tienda está en modo inicial. Antes de recibir pagos, configura un método de pago y tus datos de contacto. El botón de pedido prepara el resumen para copiarlo y enviarlo.</p>
+</aside></div>
+<script>
+const products = [
+ {id:1,name:"Camisa Essential",category:"Camisas",price:24.99,symbol:"◈",tag:"DESTACADO"},
+ {id:2,name:"Pantalón Urban",category:"Pantalones",price:34.99,symbol:"▥",tag:"NUEVO"},
+ {id:3,name:"Set Everyday",category:"Sets completos",price:49.99,symbol:"◇",tag:"POPULAR"},
+ {id:4,name:"Sneakers Street",category:"Zapatos",price:59.99,symbol:"⌁",tag:"DESTACADO"},
+ {id:5,name:"Camisa Classic",category:"Camisas",price:27.99,symbol:"◈",tag:""},
+ {id:6,name:"Pantalón Relaxed",category:"Pantalones",price:39.99,symbol:"▥",tag:""},
+ {id:7,name:"Set Minimal",category:"Sets completos",price:54.99,symbol:"◇",tag:""},
+ {id:8,name:"Sneakers Daily",category:"Zapatos",price:64.99,symbol:"⌁",tag:""}
+];
+let cart = JSON.parse(localStorage.getItem("dainet-cart")||"[]"), filter="Todos";
+const money=n=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(n);
+function renderFilters(){document.getElementById("filters").innerHTML=["Todos","Camisas","Pantalones","Sets completos","Zapatos"].map(x=>`<button class="filter ${filter===x?"active":""}" onclick="setFilter('${x}')">${x}</button>`).join("")}
+function setFilter(x){filter=x;render()}
+function renderProducts(){let list=products.filter(p=>filter==="Todos"||p.category===filter);document.getElementById("product-grid").innerHTML=list.map(p=>`<article class="product"><div class="photo"><span class="symbol">${p.symbol}</span>${p.tag?`<span class="tag">${p.tag}</span>`:""}</div><div class="product-info"><div class="product-name">${p.name}</div><div class="product-meta">${p.category} · Tallas por confirmar</div><div class="product-bottom"><span class="price">${money(p.price)}</span><button class="add" onclick="addToCart(${p.id})">AÑADIR +</button></div></div></article>`).join("")}
+function save(){localStorage.setItem("dainet-cart",JSON.stringify(cart));document.getElementById("cart-count").textContent=cart.reduce((a,b)=>a+b.qty,0);renderCart()}
+function addToCart(id){let item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});save();openCart()}
+function changeQty(id,n){let item=cart.find(x=>x.id===id);if(!item)return;item.qty+=n;if(item.qty<=0)cart=cart.filter(x=>x.id!==id);save()}
+function renderCart(){let el=document.getElementById("cart-items");if(!cart.length){el.innerHTML='<div class="empty">Tu bolsa está vacía. ¡Encuentra algo que te guste!</div>';document.getElementById("cart-total").textContent=money(0);return}
+el.innerHTML=cart.map(x=>{let p=products.find(y=>y.id===x.id);return `<div class="cart-line"><div><b>${p.name}</b><div class="qty"><button onclick="changeQty(${p.id},-1)">−</button>${x.qty}<button onclick="changeQty(${p.id},1)">+</button></div></div><b>${money(p.price*x.qty)}</b></div>`}).join("");
+document.getElementById("cart-total").textContent=money(cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0))}
+function openCart(){document.getElementById("drawer-bg").classList.add("open")}function closeCart(){document.getElementById("drawer-bg").classList.remove("open")}
+function checkout(){if(!cart.length){alert("Tu bolsa está vacía.");return}let lines=cart.map(x=>{let p=products.find(y=>y.id===x.id);return `${x.qty} x ${p.name} — ${money(p.price*x.qty)}`});let total=cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0);let msg=`PEDIDO DAINET LUX STORE\n${lines.join("\n")}\nTOTAL: ${money(total)}\n\nNombre:\nDirección de envío:\nTeléfono:`;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(msg).then(()=>alert("¡Resumen del pedido copiado! Pégalo en tu WhatsApp o mensaje para completar el pedido."),()=>prompt("Copia tu pedido:",msg))}else{prompt("Copia tu pedido:",msg)}}
+function render(){renderFilters();renderProducts();save()}
+document.getElementById("year").textContent=new Date().getFullYear();render();
+</script>
+</body></html>
